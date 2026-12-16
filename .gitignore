@@ -1,0 +1,13 @@
+# build output
+build/
+cmake-build-*/
+
+# secrets and local settings
+.env
+
+# logs and editor files
+*.log
+.vscode/
+.idea/
+*.swp
+.DS_Store
