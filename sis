@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Wrapper: runs the C++ program inside the application container.
+#   ./sis add --id 1001 --name Ali --surname Yilmaz --dept CSE --email ali@school.edu
+#   ./sis list
+#   ./sis logs        (shows the application log; extra: ./sis logs 50)
+set -euo pipefail
+
+# Hide the "What's next" Docker hints so program output stays clean.
+export DOCKER_CLI_HINTS=false
+
+# shellcheck source=scripts/common.sh
+source "$(dirname "${BASH_SOURCE[0]}")/scripts/common.sh"
+
+load_env
+require_docker
+
+container_running "${APP_CONTAINER}" ||
+  die "the application is not running. Start it with: ./scripts/start.sh"
+
+if [[ "${1:-}" == "logs" ]]; then
+  lines="${2:-100}"
+  [[ "${lines}" =~ ^[0-9]+$ ]] || die "usage: ./sis logs [number-of-lines]"
+  exec docker exec "${APP_CONTAINER}" tail -n "${lines}" /var/log/sis/sis.log
+fi
+
+# -i keeps stdin open (needed for "import"); -t only when we have a terminal.
+flags=(-i)
+if [[ -t 0 && -t 1 ]]; then
+  flags=(-it)
+fi
+exec docker exec "${flags[@]}" "${APP_CONTAINER}" sis "$@"

@@ -1,0 +1,9 @@
+.git
+.github
+build
+.env
+*.md
+scripts
+sis
+docs
+LICENSE
