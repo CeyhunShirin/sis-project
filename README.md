@@ -15,6 +15,9 @@ Course: System Programming - individual term project.
 | CI | GitHub Actions (`.github/workflows/ci.yml`) |
 | **Docker Hub image** | **https://hub.docker.com/r/ceyhunsirin/sis-project-app** |
 
+**PostgreSQL version:** the course text says `postgres:latest`. This project uses `postgres:16` on purpose, so the
+database version does not change under a running project. To use `latest`, set `POSTGRES_IMAGE=postgres:latest` in `.env`.
+
 Pull and run the published image: `docker pull ceyhunsirin/sis-project-app:v1.0`
 (the image only contains the C++ program; use `./scripts/start.sh` for the full system).
 
