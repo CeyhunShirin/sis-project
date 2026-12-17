@@ -79,6 +79,14 @@ All rows are inserted in **one transaction**. If any row is wrong (invalid
 value, duplicate id or e-mail) **nothing** is stored: the transaction is rolled
 back and the error tells you which line to fix.
 
+### backup and restore
+```bash
+./sis list --format csv > backup.csv   # save every student
+./scripts/reset.sh --yes                # (example) wipe everything
+./scripts/start.sh
+./sis import < backup.csv               # put them back, all or nothing
+```
+
 ### logs and help
 
 ```bash
