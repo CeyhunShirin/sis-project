@@ -73,3 +73,18 @@ TEST(Helpers, TrimAndUtf8Length) {
     EXPECT_EQ(sis::utf8_length("Çağla"), 5u);
     EXPECT_EQ(sis::utf8_length("abc"), 3u);
 }
+
+TEST(ValidateName, LengthBoundary) {
+    EXPECT_EQ(sis::validate_name(std::string(50, 'a'), "name"), std::string(50, 'a'));
+    EXPECT_THROW(sis::validate_name(std::string(51, 'a'), "name"), ValidationError);
+}
+
+TEST(ValidateEmail, RejectsMoreBadShapes) {
+    EXPECT_THROW(sis::validate_email("ali@@school.edu"), ValidationError);
+    EXPECT_THROW(sis::validate_email("ali@school..edu"), ValidationError);
+    EXPECT_THROW(sis::validate_email("ali@school.edu;DROP"), ValidationError);
+}
+
+TEST(ValidateEmail, TrimsOuterSpaces) {
+    EXPECT_EQ(sis::validate_email("  ali@school.edu  "), "ali@school.edu");
+}

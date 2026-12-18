@@ -15,6 +15,9 @@ Course: System Programming - individual term project.
 | CI | GitHub Actions (`.github/workflows/ci.yml`) |
 | **Docker Hub image** | **https://hub.docker.com/r/ceyhunsirin/sis-project-app** |
 
+**PostgreSQL version:** the course text says `postgres:latest`. This project uses `postgres:16` on purpose, so the
+database version does not change under a running project. To use `latest`, set `POSTGRES_IMAGE=postgres:latest` in `.env`.
+
 Pull and run the published image: `docker pull ceyhunsirin/sis-project-app:v1.0`
 (the image only contains the C++ program; use `./scripts/start.sh` for the full system).
 
@@ -141,7 +144,7 @@ Docker Hub (repository secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`).
 
 Git Flow style: `main` (stable), `develop` (integration), `feature/*`. All
 changes go through a pull request with the self-review checklist. See
-[docs/GITHUB_PLAN.md](docs/GITHUB_PLAN.md).
+the [Git-Workflow wiki page](https://github.com/CeyhunShirin/sis-project/wiki/Git-Workflow).
 
 ## License
 
