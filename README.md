@@ -144,7 +144,7 @@ Docker Hub (repository secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`).
 
 Git Flow style: `main` (stable), `develop` (integration), `feature/*`. All
 changes go through a pull request with the self-review checklist. See
-[docs/GITHUB_PLAN.md](docs/GITHUB_PLAN.md).
+the [Git-Workflow wiki page](https://github.com/CeyhunShirin/sis-project/wiki/Git-Workflow).
 
 ## License
 
